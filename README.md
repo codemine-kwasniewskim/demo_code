@@ -20,6 +20,15 @@ Please use token from https://rpt.cloud.sap/ eiher your own generated
 # API Payload Inferencing
 ref. https://help.sap.com/docs/sap-ai-core/sap-ai-core-service-guide/example-payloads-for-inferencing-sap-rpt-1?locale=en-US
 
+Limitations
+| Constraint                 | Limit        |
+|----------------------------|------------------- |
+  | Maximum rows               | 2,073 rows per       |
+  | Maximum columns            | 50 columns per            |
+  | Maximum cell length        | 1,000 characters       |
+  | Maximum column name length | 100 characters        
+          |
+
 ## URL
 URL: <code> {{$DEPLOYMENT_URL}}/api/predict </code>
 ## HEADER
@@ -52,7 +61,7 @@ Example data table:
             {
                 "name": "COLUMN3",
                 "prediction_placeholder": "[PREDICT]",
-                "task_type": "classification"
+                "task_type": "regression"
             }
         ]
     },
@@ -60,55 +69,58 @@ Example data table:
     "rows": [
           {
       "ID": 1,
-      "COLUMN1": "dummty1_1",
-      "COLUMN2": "dymmy1_2",
-      "COLUMN3": "dymmy1_3"
+      "COLUMN1": "dummy1_1",
+      "COLUMN2": "dummy1_2",
+      "COLUMN3": "dummy1_3"
     },
     {
       "ID": 2,
-      "COLUMN1": "dummty2_1",
-      "COLUMN2": "dummty2_2",
-      "COLUMN3": "dummty2_3"
+      "COLUMN1": "dummy2_1",
+      "COLUMN2": "dummy2_2",
+      "COLUMN3": "dummy2_3"
     },
     {
       "ID": 3,
-      "COLUMN1": "dummty3_1",
-      "COLUMN2": "dymmy3_2",
-      "COLUMN3": "dymmy3_3"
+      "COLUMN1": "dummy3_1",
+      "COLUMN2": "dummy3_2",
+      "COLUMN3": "dummy3_3"
     },
     {
       "ID": 4,
-      "COLUMN1": "dummty4_1",
-      "COLUMN2": "dummty4_2",
-      "COLUMN3": "dummty4_3"
+      "COLUMN1": "dummy4_1",
+      "COLUMN2": "dummy4_2",
+      "COLUMN3": "dummy4_3"
     },
     {
       "ID": 5,
-      "COLUMN1": "dummty5_1",
-      "COLUMN2": "dymmy5_2",
-      "COLUMN3": "dymmy5_3"
+      "COLUMN1": "dummy5_1",
+      "COLUMN2": "dummy5_2",
+      "COLUMN3": "dummy5_3"
     },
     {
       "ID": 6,
-      "COLUMN1": "dummty6_1",
-      "COLUMN2": "dummty6_2",
+      "COLUMN1": "dummy6_1",
+      "COLUMN2": "dummy6_2",
       "COLUMN3": "[PREDICT]"
     },
     {
       "ID": 7,
-      "COLUMN1": "dummty7_1",
-      "COLUMN2": "dymmy7_2",
-      "COLUMN3": "dymmy7_3"
+      "COLUMN1": "dummy7_1",
+      "COLUMN2": "dummy7_2",
+      "COLUMN3": "dummy7_3"
     },
     {
       "ID": 8,
-      "COLUMN1": "dummty8_1",
-      "COLUMN2": "dummty8_2",
-      "COLUMN3": "dummty8_3"
+      "COLUMN1": "dummy8_1",
+      "COLUMN2": "dummy8_2",
+      "COLUMN3": "dummy8_3"
     }
     ],
     "data_schema": {
-        "COLUMN1": {
+       "ID": {
+            "dtype": "string"
+        },
+      "COLUMN1": {
             "dtype": "string"
         },
         "COLUMN2": {
@@ -120,6 +132,11 @@ Example data table:
     }
 }
 ```
+
+<img width="1673" height="862" alt="SAP RPT-1 prediction by rows" src="https://github.com/user-attachments/assets/056a2bb4-3fed-4b8e-995d-44ffb4750730" />
+
+There is confidence NULL which does not give us any confidence fro the data provided.
+
 ## Request BODY **(by columns)**
   
 ```JSON
@@ -166,7 +183,10 @@ Example data table:
       "dymmy7_3",
       "dummty8_3"
     ]
-  },
+  }
+
+## Request BODY Parquet file
+TODO
   "data_schema": {
       "PRODUCT": {
           "dtype": "string"
